@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlon Cureg — Digital Marketing Manager & IT Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --bg2: #0a0a12;
+    --surface: #0f0f1a;
+    --border: rgba(120,120,255,0.12);
+    --accent: #6c6cff;
+    --accent3: #6cffd6;
+    --text: #e8e8f0;
+    --muted: #6a6a88;
+    --gold: #c9a84c;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Mono', monospace; font-weight: 300; overflow-x: hidden; cursor: none; }
+
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent3); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: screen; }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(108,255,214,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transition: width 0.3s, height 0.3s, border-color 0.3s; }
+
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.03; pointer-events: none; z-index: 1000; }
+  body::after { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(108,108,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(108,108,255,0.03) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; z-index: 0; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; justify-content: space-between; align-items: center; padding: 22px 48px; background: linear-gradient(to bottom, rgba(5,5,8,0.97), transparent); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent3); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--accent3); }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 0 48px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; width: 100%; max-width: 1400px; margin: 0 auto; align-items: center; position: relative; z-index: 2; }
+  .hero-tag { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent3); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; animation: fadeUp 0.8s ease both; }
+  .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent3); }
+  .hero-name { font-family: 'Fraunces', serif; font-size: clamp(52px, 7vw, 110px); font-weight: 800; line-height: 0.9; letter-spacing: -0.02em; animation: fadeUp 0.8s 0.1s ease both; }
+  .hero-name .first, .hero-name .last { color: var(--text); }
+  .hero-name .last { display: block; }
+  .hero-role { margin-top: 28px; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); line-height: 2; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-role span { color: var(--accent); font-family: 'Syne', sans-serif; font-weight: 600; }
+  .hero-contacts { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 14px; animation: fadeUp 0.8s 0.25s ease both; }
+  .hc { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+  .hc a { color: var(--muted); text-decoration: none; transition: color 0.3s; }
+  .hc a:hover { color: var(--accent3); }
+  .hc-dot { width: 5px; height: 5px; background: var(--accent3); border-radius: 50%; flex-shrink: 0; }
+  .hero-cta { margin-top: 36px; display: flex; gap: 16px; animation: fadeUp 0.8s 0.3s ease both; }
+  .btn-p { display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; background: var(--accent); color: #fff; font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); }
+  .btn-p:hover { background: var(--accent3); color: var(--bg); transform: translateY(-2px); }
+  .btn-s { display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px; border: 1px solid var(--border); color: var(--muted); font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+  .btn-s:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  /* Hero card */
+  .hero-card { background: var(--surface); border: 1px solid var(--border); padding: 36px; position: relative; overflow: hidden; animation: fadeUp 0.8s 0.15s ease both; }
+  .hero-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+  .hero-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top right, rgba(108,108,255,0.08), transparent 60%); }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 28px; }
+  .stat-cell { background: rgba(255,255,255,0.02); padding: 18px 12px; border: 1px solid var(--border); text-align: center; }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 800; color: var(--accent3); line-height: 1; display: block; }
+  .stat-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-top: 5px; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; position: relative; z-index: 1; }
+  .chip { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; border: 1px solid var(--border); color: var(--muted); transition: all 0.3s; }
+  .chip:hover { border-color: var(--accent3); color: var(--accent3); }
+  .chip.a { border-color: var(--accent); color: var(--accent); background: rgba(108,108,255,0.1); }
+
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+  .orb-1 { width: 500px; height: 500px; background: rgba(108,108,255,0.12); top: -100px; right: -100px; animation: orbFloat 8s ease-in-out infinite; }
+  .orb-2 { width: 300px; height: 300px; background: rgba(108,255,214,0.07); bottom: 0; left: 0; animation: orbFloat 11s 2s ease-in-out infinite reverse; }
+  @keyframes orbFloat { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px,-30px); } }
+
+  /* Layout helpers */
+  .sw { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 110px 48px; }
+  .sf { position: relative; z-index: 2; background: var(--bg2); }
+  .sf-inner { max-width: 1400px; margin: 0 auto; padding: 110px 48px; position: relative; z-index: 1; }
+  .sf::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(108,108,255,0.04), transparent 70%); }
+  .div { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; }
+
+  .sec-label { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+  .sec-label::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--accent); }
+  .sec-title { font-family: 'Fraunces', serif; font-size: clamp(34px, 5vw, 62px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; margin-bottom: 56px; }
+
+  /* TICKER */
+  .ticker-wrap { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 15px 0; position: relative; z-index: 2; background: var(--bg2); }
+  .ticker { display: flex; animation: ticker 30s linear infinite; white-space: nowrap; }
+  .t-item { display: inline-flex; align-items: center; gap: 24px; padding: 0 36px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .t-dot { width: 4px; height: 4px; background: var(--accent3); border-radius: 50%; flex-shrink: 0; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* TIMELINE */
+  .story-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 72px; align-items: start; }
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .tl-item { position: relative; margin-bottom: 36px; opacity: 0; transform: translateX(-20px); transition: all 0.6s ease; }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+  .tl-item::before { content: ''; position: absolute; left: -28px; top: 8px; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent); }
+  .tl-year { font-size: 10px; letter-spacing: 0.2em; color: var(--accent3); margin-bottom: 3px; }
+  .tl-role { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .tl-co { font-size: 11px; color: var(--accent); margin-bottom: 5px; }
+  .tl-desc { font-size: 11px; line-height: 1.7; color: var(--muted); }
+
+  .story-text p { font-size: 13px; line-height: 2; color: rgba(232,232,240,0.7); margin-bottom: 18px; }
+  .story-text p strong { color: var(--text); font-weight: 400; }
+  .story-text a { color: var(--accent3); text-decoration: none; border-bottom: 1px solid rgba(108,255,214,0.3); }
+  .story-text a:hover { border-color: var(--accent3); }
+  .pq { margin: 32px 0; padding: 26px 30px; border-left: 2px solid var(--accent); background: rgba(108,108,255,0.05); font-family: 'Fraunces', serif; font-size: 16px; font-style: italic; line-height: 1.7; color: var(--text); }
+
+  /* WORK CARDS */
+  .work-grid { display: flex; flex-direction: column; gap: 2px; }
+  .wc { background: var(--surface); border: 1px solid var(--border); padding: 32px 36px; position: relative; overflow: hidden; opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .wc.visible { opacity: 1; transform: translateY(0); }
+  .wc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--accent), transparent); }
+  .wc:hover { border-color: rgba(108,108,255,0.25); }
+  .wc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .wc-role { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .wc-co { font-size: 12px; color: var(--accent3); margin-bottom: 2px; }
+  .wc-loc { font-size: 11px; color: var(--muted); }
+  .wc-period { font-size: 11px; letter-spacing: 0.1em; color: var(--accent); background: rgba(108,108,255,0.1); border: 1px solid rgba(108,108,255,0.2); padding: 5px 12px; white-space: nowrap; align-self: flex-start; }
+  .wc-period.cur { background: rgba(108,255,214,0.1); border-color: rgba(108,255,214,0.3); color: var(--accent3); }
+  .wc-list { font-size: 12px; line-height: 1.9; color: rgba(232,232,240,0.65); padding-left: 0; list-style: none; }
+  .wc-list li { padding-left: 16px; position: relative; margin-bottom: 5px; }
+  .wc-list li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-size: 13px; line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); color: var(--muted); }
+
+  /* EXPERTISE */
+  .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .ec { background: var(--surface); padding: 32px 26px; border: 1px solid var(--border); position: relative; overflow: hidden; transition: all 0.4s; opacity: 0; transform: translateY(30px); }
+  .ec.visible { opacity: 1; transform: translateY(0); }
+  .ec:nth-child(2){transition-delay:0.08s;} .ec:nth-child(3){transition-delay:0.16s;} .ec:nth-child(4){transition-delay:0.04s;} .ec:nth-child(5){transition-delay:0.12s;} .ec:nth-child(6){transition-delay:0.2s;}
+  .ec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at top left, rgba(108,108,255,0.1), transparent 60%); opacity: 0; transition: opacity 0.4s; }
+  .ec:hover { border-color: rgba(108,108,255,0.3); }
+  .ec:hover::before { opacity: 1; }
+  .ec-icon { font-size: 24px; margin-bottom: 16px; display: block; }
+  .ec-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 9px; color: var(--text); }
+  .ec-desc { font-size: 11.5px; line-height: 1.8; color: var(--muted); }
+  .ec-num { position: absolute; bottom: 18px; right: 18px; font-family: 'Fraunces', serif; font-size: 42px; font-weight: 800; color: rgba(108,108,255,0.06); line-height: 1; user-select: none; }
+
+  /* PORTFOLIO */
+  .port-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .pc { background: var(--surface); border: 1px solid var(--border); padding: 24px 28px; position: relative; transition: all 0.3s; opacity: 0; transform: translateY(20px); }
+  .pc.visible { opacity: 1; transform: translateY(0); }
+  .pc:hover { border-color: rgba(108,108,255,0.3); }
+  .pc-icon { font-size: 16px; margin-bottom: 8px; }
+  .pc-url { font-size: 12px; color: var(--accent3); text-decoration: none; display: block; margin-bottom: 5px; transition: color 0.3s; word-break: break-all; }
+  .pc-url:hover { color: var(--text); }
+  .pc-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .port-sublabel { margin-bottom: 14px; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+  /* PHOTOGRAPHY */
+  .photo-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+  .photo-mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 2px; }
+  .pb { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+  .pb:first-child { grid-row: 1 / 3; }
+  .pp { width: 100%; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden; padding: 32px; }
+  .pb:first-child .pp { aspect-ratio: unset; height: 100%; min-height: 360px; }
+  .pp::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(108,108,255,0.1), transparent 70%); }
+  .p-cat { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent3); position: relative; z-index: 1; }
+  .p-icon { font-size: 40px; position: relative; z-index: 1; filter: drop-shadow(0 0 14px rgba(108,255,214,0.4)); }
+  .p-cap { font-size: 11px; color: var(--muted); text-align: center; position: relative; z-index: 1; line-height: 1.6; }
+  .award-bar { margin-top: 24px; padding: 24px 28px; background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03)); border: 1px solid rgba(201,168,76,0.2); display: flex; align-items: center; gap: 20px; }
+  .aw-icon { font-size: 28px; }
+  .aw-body { flex: 1; }
+  .aw-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .aw-desc { font-size: 11px; color: var(--muted); line-height: 1.7; }
+  .aw-link { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; white-space: nowrap; border-bottom: 1px solid rgba(201,168,76,0.3); }
+
+  /* PRESS */
+  .press { background: var(--surface); border: 1px solid var(--border); padding: 36px; position: relative; overflow: hidden; margin-top: 24px; opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .press.visible { opacity: 1; transform: translateY(0); }
+  .press::before { content: '"'; position: absolute; top: -20px; left: 28px; font-family: 'Fraunces', serif; font-size: 140px; color: rgba(108,108,255,0.06); line-height: 1; pointer-events: none; }
+  .press-q { font-family: 'Fraunces', serif; font-size: clamp(14px, 1.8vw, 19px); font-style: italic; line-height: 1.7; color: var(--text); margin-bottom: 24px; position: relative; z-index: 1; }
+  .press-meta { position: relative; z-index: 1; }
+  .press-src { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent3); }
+  .press-dt { font-size: 11px; color: var(--muted); }
+
+  /* EDU */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .edu-box, .cpd-box { background: var(--surface); border: 1px solid var(--border); padding: 32px; }
+  .edu-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+  .edu-period { font-size: 12px; color: var(--accent3); margin-bottom: 4px; }
+  .edu-deg { font-size: 12px; color: var(--muted); }
+  .cpd-ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .cpd-ul li { font-size: 11.5px; color: rgba(232,232,240,0.7); line-height: 1.6; padding-left: 14px; position: relative; }
+  .cpd-ul li::before { content: '›'; position: absolute; left: 0; color: var(--accent3); font-size: 14px; line-height: 1.4; }
+
+  /* CONTACT */
+  .contact-wrap { text-align: center; }
+  .contact-wrap .sec-label { justify-content: center; }
+  .contact-wrap .sec-label::after { display: none; }
+  .contact-wrap .sec-label::before { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--accent); }
+  .c-sub { font-size: 13px; color: var(--muted); margin-bottom: 36px; max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.9; }
+  .c-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 36px; }
+  .c-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); padding: 9px 18px; transition: all 0.3s; }
+  .c-link:hover { border-color: var(--accent3); color: var(--accent3); }
+  .c-cta { display: inline-flex; align-items: center; gap: 12px; padding: 16px 36px; background: transparent; border: 1px solid var(--accent3); color: var(--accent3); font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; position: relative; overflow: hidden; }
+  .c-cta::before { content: ''; position: absolute; inset: 0; background: var(--accent3); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; z-index: 0; }
+  .c-cta:hover::before { transform: scaleX(1); }
+  .c-cta:hover { color: var(--bg); }
+  .c-cta span { position: relative; z-index: 1; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+  .f-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
+  .f-copy { font-size: 11px; color: var(--muted); }
+
+  .scanline { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(108,255,214,0.1), transparent); animation: scan 8s linear infinite; pointer-events: none; z-index: 999; }
+  @keyframes scan { 0%{top:0;opacity:0;} 5%{opacity:1;} 95%{opacity:1;} 100%{top:100vh;opacity:0;} }
+
+  .blink { animation: blink 1.2s step-end infinite; color: var(--accent3); }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+
+  @media(max-width:960px){
+    nav{padding:18px 24px;} .nav-links{display:none;}
+    .hero{padding:90px 24px 60px;} .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .sw,.sf-inner{padding:70px 24px;}
+    .story-grid,.exp-grid,.port-grid,.edu-grid{grid-template-columns:1fr;gap:24px;}
+    .photo-mosaic{grid-template-columns:1fr;} .pb:first-child{grid-row:auto;}
+    footer{padding:22px;flex-direction:column;gap:8px;text-align:center;}
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5PHDTE65V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Z5PHDTE65V');
+</script>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+<div class="scanline"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MC<span class="blink">_</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">Digital Marketing Manager · IT Professional</div>
+      <h1 class="hero-name">
+        <span class="first">Marlon</span>
+        <span class="last">Cureg</span>
+      </h1>
+      <div class="hero-role">
+        Digital Marketing Manager @ <span>Health Innovations of America</span><br>
+        Web Developer · Graphic Designer · Videographer · Photographer
+      </div>
+      <div class="hero-contacts">
+        <div class="hc"><span class="hc-dot"></span><a href="tel:+97471434039">+974 71434039</a></div>
+        <div class="hc"><span class="hc-dot"></span><a href="mailto:talk@marloncureg.com">talk@marloncureg.com</a></div>
+        <div class="hc"><span class="hc-dot"></span>Lusail, Qatar</div>
+        <div class="hc"><span class="hc-dot"></span><a href="https://www.marloncureg.com" target="_blank" rel="noopener">marloncureg.com</a></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#experience" class="btn-p"><span>View Experience</span> →</a>
+        <a href="#contact" class="btn-s">Get In Touch</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="stat-row">
+          <div class="stat-cell"><span class="stat-num">20+</span><span class="stat-label">Years Experience</span></div>
+          <div class="stat-cell"><span class="stat-num">15+</span><span class="stat-label">Years at UTAS</span></div>
+          <div class="stat-cell"><span class="stat-num">10+</span><span class="stat-label">Sites Built</span></div>
+        </div>
+        <div class="chips">
+          <span class="chip a">Digital Marketing</span>
+          <span class="chip a">SEO / SEM</span>
+          <span class="chip a">Web Development</span>
+          <span class="chip">WordPress · Joomla · Drupal</span>
+          <span class="chip">Adobe Creative Suite</span>
+          <span class="chip">Premiere Pro</span>
+          <span class="chip">HTML5 / CSS3 / Bootstrap</span>
+          <span class="chip">Google Analytics</span>
+          <span class="chip">HubSpot · SEMrush</span>
+          <span class="chip">MySQL / Windows Server</span>
+          <span class="chip">Photography · DSLR</span>
+          <span class="chip">Video Production</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="t-item"><span class="t-dot"></span>Digital Marketing Manager</span>
+    <span class="t-item"><span class="t-dot"></span>Web Developer · 20+ Years</span>
+    <span class="t-item"><span class="t-dot"></span>Adobe Creative Suite Expert</span>
+    <span class="t-item"><span class="t-dot"></span>Laboratory Technician · UTAS Oman 2008–2023</span>
+    <span class="t-item"><span class="t-dot"></span>Photographer · Published in TheWeek</span>
+    <span class="t-item"><span class="t-dot"></span>SEO / SEM Strategist</span>
+    <span class="t-item"><span class="t-dot"></span>Video Production · 17 Years</span>
+    <span class="t-item"><span class="t-dot"></span>BS Information Technology · SPUP</span>
+    <span class="t-item"><span class="t-dot"></span>Lusail, Qatar</span>
+    <span class="t-item"><span class="t-dot"></span>Digital Marketing Manager</span>
+    <span class="t-item"><span class="t-dot"></span>Web Developer · 20+ Years</span>
+    <span class="t-item"><span class="t-dot"></span>Adobe Creative Suite Expert</span>
+    <span class="t-item"><span class="t-dot"></span>Laboratory Technician · UTAS Oman 2008–2023</span>
+    <span class="t-item"><span class="t-dot"></span>Photographer · Published in TheWeek</span>
+    <span class="t-item"><span class="t-dot"></span>SEO / SEM Strategist</span>
+    <span class="t-item"><span class="t-dot"></span>Video Production · 17 Years</span>
+    <span class="t-item"><span class="t-dot"></span>BS Information Technology · SPUP</span>
+    <span class="t-item"><span class="t-dot"></span>Lusail, Qatar</span>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<div id="about" class="sw">
+  <div class="sec-label">Origin Story</div>
+  <h2 class="sec-title">The Journey That<br>Shaped Everything</h2>
+  <div class="story-grid">
+    <div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1998 – 2002</div>
+          <div class="tl-role">BS Information Technology</div>
+          <div class="tl-co">Saint Paul University Philippines</div>
+          <div class="tl-desc">Built the IT foundation fueling two decades of digital innovation across web, media, and marketing.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2006 – 2008</div>
+          <div class="tl-role">Junior Media Manager</div>
+          <div class="tl-co">iWebmasters · Ortigas, Philippines</div>
+          <div class="tl-desc">Edited movie trailers, performed web design with HTML/CSS from scratch, color grading, and multiplatform video exports.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2008 – 2023</div>
+          <div class="tl-role">Lab Technician / Front-end Developer</div>
+          <div class="tl-co">UTAS · Muscat, Oman</div>
+          <div class="tl-desc">15 years of IT support, Windows Server administration, web development, CMS management, and university social media management.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Jun – Sep 2024</div>
+          <div class="tl-role">Digital Marketing Specialist</div>
+          <div class="tl-co">Capital Medical Trading Co · Doha, Qatar</div>
+          <div class="tl-desc">Full digital marketing strategy: SEO/SEM, social media (Facebook, Instagram, TikTok, LinkedIn), site audits, content creation.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">Oct 2025 – Present</div>
+          <div class="tl-role">Digital Marketing Manager</div>
+          <div class="tl-co">Health Innovations of America · Al Kheesa, Qatar</div>
+          <div class="tl-desc">Leading healthcare digital marketing — strategy, lead funnel optimization, team mentorship using Google Analytics, HubSpot, SEMrush, and Wordstream.</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-text">
+      <p>Everything started with a <strong>film camera</strong> I was asked to maneuver during a high school event — a spark that ignited a creative curiosity that would define my entire career.</p>
+      <p>After earning my <strong>BS in Information Technology</strong> from Saint Paul University Philippines (1998–2002), a career twist led me to iWebmasters as a Junior Media Manager — editing movie trailers, color grading footage, and coding HTML/CSS for offshore clients.</p>
+      <p>In <strong>2008, I relocated to Oman</strong>, joining the University of Technology and Applied Sciences (UTAS) where I spent 15 years as a Laboratory Technician and Front-end Developer. I administered Windows Server 2016/2022 environments, managed MySQL databases and IIS applications, built websites, and managed all university social media channels.</p>
+      <div class="pq">"Oman has a lot of beautiful spots and being a photo enthusiast, it is an honor and a great privilege for me to capture the scenic spots of this country."<br><br><small style="font-size:11px;color:var(--muted);">— TheWeek Magazine, October 2012</small></div>
+      <p>By 2009, I had joined the Philippine Expat Photographers – Oman and acquired my first DSLR: a <strong>Canon 7D</strong>. My photography was published 11+ times in <a href="https://web.archive.org/web/20260304002330/https://www.theweek.co.om/printCon.aspx?Cval=6580" target="_blank" rel="noopener">TheWeek Magazine</a>, and I won Third Prize in their Valentine's Heart Shape Photo Contest.</p>
+      <p>Now based in <strong>Lusail, Qatar</strong>, I serve as Digital Marketing Manager at Health Innovations of America — driving growth through data-driven strategy, lead funnel optimization, and multi-channel content execution.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ EXPERTISE ══════════ -->
+<div id="expertise" class="sw">
+  <div class="sec-label">What I Do</div>
+  <h2 class="sec-title">Skills &<br>Expertise</h2>
+  <div class="exp-grid">
+    <div class="ec"><span class="ec-icon">📊</span><div class="ec-title">Digital Marketing</div><div class="ec-desc">End-to-end strategy: SEO/SEM, social media, email funnels, paid advertising, and influencer partnerships. Tools: Google Analytics, HubSpot, SEMrush, Wordstream.</div><div class="ec-num">01</div></div>
+    <div class="ec"><span class="ec-icon">💻</span><div class="ec-title">Web Development</div><div class="ec-desc">HTML5, CSS3, Bootstrap, jQuery, JavaScript. CMS expertise in WordPress, Joomla, and Drupal. 20+ years building responsive web experiences for clients and institutions.</div><div class="ec-num">02</div></div>
+    <div class="ec"><span class="ec-icon">🖥️</span><div class="ec-title">IT & Systems Admin</div><div class="ec-desc">Windows Server 2016/2022, IIS, MySQL, network troubleshooting, system backups, security patching, and academic computer laboratory management.</div><div class="ec-num">03</div></div>
+    <div class="ec"><span class="ec-icon">🎨</span><div class="ec-title">Graphic Design</div><div class="ec-desc">Adobe Photoshop, Illustrator, After Effects, and Canva. Visual identities, social media assets, ad creatives, style guides, and design specifications.</div><div class="ec-num">04</div></div>
+    <div class="ec"><span class="ec-icon">🎬</span><div class="ec-title">Video Production</div><div class="ec-desc">17+ years on-set and on-location. Adobe Premiere Pro, color grading, audio mixing, motion graphics, and multiplatform video exports. DSLR camera operation.</div><div class="ec-num">05</div></div>
+    <div class="ec"><span class="ec-icon">📸</span><div class="ec-title">Photography</div><div class="ec-desc">Canon 7D DSLR. Landscape, travel, and portrait. 11+ images published in TheWeek Magazine. Award-winning work. Member of Philippine Expat Photographers – Oman.</div><div class="ec-num">06</div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ══════════ PORTFOLIO ══════════ -->
+<div id="portfolio" class="sf">
+  <div class="sf-inner">
+    <div class="sec-label">Built & Managed</div>
+    <h2 class="sec-title">Portfolio &<br>Web Projects</h2>
+
+    <div class="port-sublabel">Designed, developed & managed for clients</div>
+    <div class="port-grid" style="margin-bottom:2px;">
+      <div class="pc"><div class="pc-icon">🌐</div><a href="https://www.sahar-alaufi.com" target="_blank" rel="noopener" class="pc-url">www.sahar-alaufi.com</a><div class="pc-label">Client Website</div></div>
+      <div class="pc"><div class="pc-icon">🌐</div><a href="https://www.arabigsis.com" target="_blank" rel="noopener" class="pc-url">www.arabigsis.com</a><div class="pc-label">Client Website</div></div>
+      <div class="pc"><div class="pc-icon">🛒</div><a href="https://shop.arabigsis.com" target="_blank" rel="noopener" class="pc-url">shop.arabigsis.com</a><div class="pc-label">E-Commerce</div></div>
+      <div class="pc"><div class="pc-icon">🌐</div><a href="https://preceptmanagement.com" target="_blank" rel="noopener" class="pc-url">preceptmanagement.com</a><div class="pc-label">Client Website</div></div>
+      <div class="pc"><div class="pc-icon">🌐</div><a href="https://oeccmuscat.com" target="_blank" rel="noopener" class="pc-url">oeccmuscat.com</a><div class="pc-label">Client Website</div></div>
+    </div>
+
+    <div class="port-sublabel" style="margin-top:36px;">Personal projects & owned websites</div>
+    <div class="port-grid">
+      <div class="pc"><div class="pc-icon">👤</div><a href="https://www.marloncureg.com" target="_blank" rel="noopener" class="pc-url">www.marloncureg.com</a><div class="pc-label">Personal Portfolio</div></div>
+      <div class="pc"><div class="pc-icon">🎨</div><a href="https://www.orphicpixel.com" target="_blank" rel="noopener" class="pc-url">www.orphicpixel.com</a><div class="pc-label">Design Blog</div></div>
+      <div class="pc"><div class="pc-icon">💡</div><a href="https://www.coalesceideas.com" target="_blank" rel="noopener" class="pc-url">www.coalesceideas.com</a><div class="pc-label">Ideas Platform</div></div>
+      <div class="pc"><div class="pc-icon">✍️</div><a href="https://www.juaninoman.com" target="_blank" rel="noopener" class="pc-url">www.juaninoman.com</a><div class="pc-label">Personal Blog</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ══════════ PHOTOGRAPHY ══════════ -->
+<div id="photography" class="sw">
+  <div class="sec-label">Through the Lens</div>
+  <div class="photo-head">
+    <h2 class="sec-title" style="margin-bottom:0;">Photography &<br>Visual Art</h2>
+    <div style="font-size:12px;color:var(--muted);max-width:220px;line-height:1.9;text-align:right;">Canon 7D · DSLR<br>Landscape · Travel · People</div>
+  </div>
+  <div class="photo-mosaic">
+    <div class="pb"><div class="pp"><span class="p-cat">Featured Work</span><span class="p-icon">🏜️</span><span class="p-cap">Landscape & Travel Photography<br>Oman · Philippines · Beyond</span></div></div>
+    <div class="pb"><div class="pp"><span class="p-cat">People</span><span class="p-icon">👤</span><span class="p-cap">Portrait & Documentary</span></div></div>
+    <div class="pb"><div class="pp"><span class="p-cat">Published</span><span class="p-icon">📰</span><span class="p-cap">TheWeek Magazine<br>11+ Published Images</span></div></div>
+    <div class="pb"><div class="pp"><span class="p-cat">Scenic Oman</span><span class="p-icon">🌅</span><span class="p-cap">Sultanate of Oman<br>Natural Landscapes</span></div></div>
+    <div class="pb"><div class="pp"><span class="p-cat">Award</span><span class="p-icon">🏆</span><span class="p-cap">3rd Prize — Valentine's<br>Heart Shape Photo Contest</span></div></div>
+  </div>
+  <div class="award-bar">
+    <span class="aw-icon">🏆</span>
+    <div class="aw-body">
+      <div class="aw-title">TheWeek Magazine — Featured Contributor & Prize Winner</div>
+      <div class="aw-desc">First featured in April 2010 (Issue 371). Won Third Prize in the Valentine's Heart Shape Photo Contest. 11+ images published in the Offbeat section. Interviewed as serial contributor in October 2012.</div>
+    </div>
+    <a href="https://web.archive.org/web/20260304002330/https://www.theweek.co.om/printCon.aspx?Cval=6580" target="_blank" rel="noopener" class="aw-link">Read Feature →</a>
+  </div>
+  <div class="press">
+    <div class="press-q">"I believe that there is so much information out there that must be conveyed, which is not available from any search engine online or quoted from books, but are based on experiences during day to day life."</div>
+    <div class="press-meta"><div class="press-src">TheWeek Magazine, Oman</div><div class="press-dt">October 10, 2012 — The Serial Contributors</div></div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ══════════ EDUCATION & CPD ══════════ -->
+<div class="sf">
+  <div class="sf-inner">
+    <div class="sec-label">Credentials</div>
+    <h2 class="sec-title">Education &<br>Certifications</h2>
+    <div class="edu-grid">
+      <div class="edu-box">
+        <div class="sec-label" style="margin-bottom:18px;">Education</div>
+        <div class="edu-name">Saint Paul University Philippines</div>
+        <div class="edu-period">June 1998 – March 2002</div>
+        <div class="edu-deg">Bachelor of Science in Information Technology</div>
+      </div>
+      <div class="cpd-box">
+        <div class="sec-label" style="margin-bottom:18px;">CPD & Certifications</div>
+        <ul class="cpd-ul">
+          <li>Analytics Course — May 25, 2023</li>
+          <li>Database Administrator — May 18, 2023</li>
+          <li>MySQL Workbench — April 27, 2023</li>
+          <li>Full Stack Web Development — November 9, 2022</li>
+          <li>Udemy — Become a Certified Web Developer: HTML, CSS and JavaScript</li>
+          <li>Google Analytics Certification — Google Analytics for Beginners</li>
+          <li>Workshop: Managing Challenging Behaviors in the College Setting — October 13, 2016</li>
+          <li>Training: Microsoft Web Expression 4 — February 20, 2013</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div"></div>
+
+<!-- ══════════ CONTACT ══════════ -->
+<div id="contact" class="sw contact-wrap">
+  <div class="sec-label">Let's Connect</div>
+  <h2 class="sec-title" style="margin-bottom:20px;">Ready to<br>Collaborate?</h2>
+  <p class="c-sub">Whether it's digital marketing strategy, web development, creative direction — or a conversation about photography and storytelling — I'm always open to meaningful work.</p>
+  <div class="c-links">
+    <a href="tel:+97471434039" class="c-link">📞 +974 71434039</a>
+    <a href="mailto:talk@marloncureg.com" class="c-link">✉️ talk@marloncureg.com</a>
+    <a href="https://www.marloncureg.com" target="_blank" rel="noopener" class="c-link">🌐 marloncureg.com</a>
+    <span class="c-link">📍 Lusail, Qatar</span>
+  </div>
+  <a href="mailto:talk@marloncureg.com" class="c-cta"><span>Start a Conversation</span><span>→</span></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">MARLON CUREG</div>
+  <div class="f-copy">© 2025 · Digital Marketing Manager · Web Developer · Photographer · Lusail, Qatar</div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cur');
+  const curR = document.getElementById('curR');
+  let mx=0, my=0, rx=0, ry=0;
+
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cur.style.left=(mx-5)+'px'; cur.style.top=(my-5)+'px';
+  });
+
+  (function animR(){
+    rx+=(mx-rx-18)*0.12; ry+=(my-ry-18)*0.12;
+    curR.style.left=rx+'px'; curR.style.top=ry+'px';
+    requestAnimationFrame(animR);
+  })();
+
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ curR.style.width='58px'; curR.style.height='58px'; curR.style.borderColor='rgba(108,255,214,0.7)'; });
+    el.addEventListener('mouseleave',()=>{ curR.style.width='36px'; curR.style.height='36px'; curR.style.borderColor='rgba(108,255,214,0.4)'; });
+  });
+
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+  },{threshold:0.1});
+
+  document.querySelectorAll('.tl-item,.ec,.wc,.pc,.press').forEach(el=>obs.observe(el));
+
+  document.querySelectorAll('.tl-item').forEach((el,i)=>{ el.style.transitionDelay=(i*0.1)+'s'; });
+  document.querySelectorAll('.wc').forEach((el,i)=>{ el.style.transitionDelay=(i*0.08)+'s'; });
+  document.querySelectorAll('.pc').forEach((el,i)=>{ el.style.transitionDelay=(i*0.06)+'s'; });
+  document.querySelectorAll('.ec').forEach((el,i)=>{ el.style.transitionDelay=(i*0.07)+'s'; });
+</script>
+</body>
+</html>
